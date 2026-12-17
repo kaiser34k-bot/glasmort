@@ -172,7 +172,7 @@
   requestAnimationFrame(tick);
 
   /* ---------- plein écran + paysage au premier toucher ---------- */
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   function goFull() {
     if (standalone || document.fullscreenElement) return;
     const d = document.documentElement, r = d.requestFullscreen || d.webkitRequestFullscreen;
@@ -192,7 +192,7 @@
     addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
   }
   let deferred = null;
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; showBtn(); });
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let btn = null;
