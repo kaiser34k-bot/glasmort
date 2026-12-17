@@ -1,0 +1,80 @@
+/* Glasmort — version téléphone */
+html.touch, html.touch body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#tc { --u: min(1px, .2564vh); position: fixed; inset: 0; z-index: 30; display: none; touch-action: none; }
+#tc.show { display: block; }
+#tc .tc-look { position: absolute; top: 0; right: 0; bottom: 0; width: 55%; }
+#tc .tc-stickzone { position: absolute; top: calc(60 * var(--u)); left: 0; bottom: 0; width: 45%; }
+.tc-base { position: fixed; width: calc(112 * var(--u)); height: calc(112 * var(--u)); margin: calc(-56 * var(--u)) 0 0 calc(-56 * var(--u)); border-radius: 50%; border: 2px solid rgba(228,220,203,.35); background: radial-gradient(rgba(0,0,0,.25), rgba(0,0,0,.05)); left: calc(110 * var(--u) + env(safe-area-inset-left, 0px)); top: calc(100% - 110 * var(--u)); opacity: .45; pointer-events: none; transition: opacity .15s; }
+.tc-base.on { opacity: .9; }
+.tc-base.run { border-color: #ffd36a; }
+.tc-knob { position: absolute; left: 50%; top: 50%; width: calc(50 * var(--u)); height: calc(50 * var(--u)); margin: calc(-25 * var(--u)) 0 0 calc(-25 * var(--u)); border-radius: 50%; background: rgba(228,220,203,.55); box-shadow: 0 0 0 2px rgba(0,0,0,.4); }
+.tc-base.run .tc-knob { background: rgba(255,211,106,.8); }
+
+.tc-btn { position: absolute; width: calc(54 * var(--u)); height: calc(54 * var(--u)); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: rgba(10,10,10,.42); border: 2px solid rgba(228,220,203,.4); color: #e4dccb; font: 700 calc(10 * var(--u))/1.05 'Cinzel', Georgia, serif; letter-spacing: .04em; text-shadow: 0 1px 0 #000;
+  touch-action: none; box-sizing: border-box; image-rendering: pixelated; }
+.tc-btn small { display: block; font-size: .78em; font-weight: 400; opacity: .7; letter-spacing: 0; text-transform: none; }
+.tc-btn.on { background: rgba(163,34,26,.6); border-color: #e4dccb; transform: scale(.94); }
+.tc-btn[hidden] { display: none; }
+/* grappe de droite */
+.b-fire   { width: calc(86 * var(--u)); height: calc(86 * var(--u)); right: calc(26 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(34 * var(--u)); border-color: rgba(200,60,40,.75); font-size: calc(14 * var(--u)); }
+.b-aim    { right: calc(126 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(22 * var(--u)); }
+.b-jump   { right: calc(44 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(136 * var(--u)); }
+.b-crouch { right: calc(122 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(92 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
+.b-use    { right: calc(194 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(34 * var(--u)); width: calc(60 * var(--u)); height: calc(60 * var(--u)); }
+.b-swap   { right: calc(110 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(158 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
+.b-melee  { right: calc(182 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(112 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); font-size: calc(8 * var(--u)); }
+.b-nade   { right: calc(176 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(172 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); font-size: calc(8.5 * var(--u)); }
+.b-ham    { right: calc(250 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(104 * var(--u)); width: calc(46 * var(--u)); height: calc(46 * var(--u)); font-size: calc(8 * var(--u)); border-color: rgba(120,170,255,.7); }
+.b-sh     { right: calc(238 * var(--u) + env(safe-area-inset-right, 0px)); bottom: calc(160 * var(--u)); width: calc(46 * var(--u)); height: calc(46 * var(--u)); font-size: calc(7.5 * var(--u)); border-color: rgba(120,170,255,.7); }
+/* à gauche */
+.b-sprint { left: calc(22 * var(--u) + env(safe-area-inset-left, 0px)); bottom: calc(196 * var(--u)); width: calc(50 * var(--u)); height: calc(50 * var(--u)); font-size: calc(8.5 * var(--u)); }
+/* rangée du haut (petits boutons carrés) */
+.b-pause, .b-view, .b-notes { top: calc(8 * var(--u) + env(safe-area-inset-top, 0px)); width: calc(44 * var(--u)); height: calc(34 * var(--u)); border-radius: 6px; font-size: calc(9 * var(--u)); }
+.b-pause  { left: 50%; margin-left: calc(-22 * var(--u)); font-size: calc(13 * var(--u)); }
+.b-view   { left: calc(50% + 32 * var(--u)); }
+.b-notes  { left: calc(50% - 76 * var(--u)); }
+
+.tc-skip { position: fixed; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 31; display: none; padding: 14px 20px; border: 2px solid rgba(228,220,203,.5); background: rgba(0,0,0,.55); color: #e4dccb; font: 700 13px 'Cinzel', Georgia, serif; letter-spacing: .12em; touch-action: none; }
+.tc-skip.show { display: block; }
+.tc-skip.on { background: rgba(163,34,26,.6); }
+
+/* tourne ton téléphone */
+.tc-rotate { display: none; }
+@media (orientation: portrait) and (pointer: coarse) {
+  .tc-rotate { display: flex; position: fixed; inset: 0; z-index: 100; background: #0b0d0c; color: #e4dccb; align-items: center; justify-content: center; text-align: center; font-family: 'Cinzel', Georgia, serif; }
+  .tc-rotate b { display: block; font-size: 22px; letter-spacing: .1em; margin: 18px 0 6px; }
+  .tc-rotate span { opacity: .65; font-size: 14px; }
+  .tc-phone { margin: 0 auto; width: 46px; height: 80px; border: 3px solid #e4dccb; border-radius: 8px; animation: tcrot 2s ease-in-out infinite; }
+}
+@keyframes tcrot { 0%, 25% { transform: rotate(0) } 60%, 100% { transform: rotate(-90deg) } }
+
+/* aide à l'installation */
+.tc-inst { position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.75); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.tc-inst > div { max-width: 420px; background: #121413; border: 1px solid rgba(228,220,203,.3); padding: 18px 20px; color: #e4dccb; font-size: 15px; line-height: 1.5; }
+.tc-inst b { font-family: 'Cinzel', Georgia, serif; font-size: 18px; letter-spacing: .1em; }
+.tc-inst em { font-style: normal; color: #ffd36a; }
+#bInstall { color: #ffd36a !important; }
+
+/* HUD du jeu réorganisé autour des boutons tactiles */
+html.touch .pane:not(.small) .ammo { bottom: auto; top: calc(64px * var(--s)); right: calc(14px * var(--s)); transform: scale(.8); transform-origin: top right; }
+html.touch .pane:not(.small) .loadout { display: none; }
+html.touch .pane:not(.small) .pts { left: calc(24px * var(--s)); bottom: auto; top: calc(96px * var(--s)); }
+html.touch .pane:not(.small) .pts .me { font-size: calc(24px * var(--s)); }
+html.touch .pane:not(.small) .prompt { bottom: calc(118px * var(--s)); white-space: normal; max-width: 46%; text-align: center; }
+
+/* ---------- menus sur petit écran (téléphone à l'horizontale) ---------- */
+@media (max-height: 520px) {
+  #title { justify-content: center !important; padding-top: calc(8px + env(safe-area-inset-top,0px)) !important; padding-bottom: calc(8px + env(safe-area-inset-bottom,0px)) !important; }
+  #title .logo .l1 { font-size: 11px; }
+  #title .logo .l2 { font-size: clamp(22px, 7.5vh, 40px); }
+  #title .sub { font-size: 11px; margin: 2px 0 4px; }
+  #title .menu { grid-template-columns: repeat(2, auto); column-gap: 10px; row-gap: 0; min-width: 0; }
+  #title .menu button { font-size: clamp(12px, 3.6vh, 17px); padding: 4px 10px 4px 12px; letter-spacing: .12em; }
+  #title .credit { display: none; }
+  #acctChip { top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom,0px)); left: auto !important; right: max(10px, env(safe-area-inset-right,0px)); font-size: 12px !important; padding: 4px 8px !important; }
+  #titleRank { top: calc(8px + env(safe-area-inset-top,0px)) !important; right: max(10px, env(safe-area-inset-right,0px)) !important; min-width: 0 !important; max-width: 38vw !important; font-size: 11px !important; padding: 6px 10px !important; }
+  .screen:not(#title):not(#load) { align-items: flex-start !important; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: calc(8px + env(safe-area-inset-top,0px)) !important; padding-bottom: calc(8px + env(safe-area-inset-bottom,0px)) !important; }
+  .screen:not(#title):not(#load) > * { margin-top: auto; margin-bottom: auto; }
+  .screen h2 { font-size: 22px; margin: 4px 0 6px; }
+}
